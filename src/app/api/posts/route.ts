@@ -1,3 +1,4 @@
+import { limitWrites } from "@/lib/rateLimit";
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -232,6 +233,9 @@ export async function POST(req: Request) {
         { status: 401 }
       );
     }
+
+    const limited = await limitWrites("post", currentUser.id, 20, 3600000);
+    if (limited) return limited;
 
     // Emergency pause check controlled by campus admins
     const pausedSetting = await prisma.systemSetting.findUnique({

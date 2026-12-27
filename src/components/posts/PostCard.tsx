@@ -247,6 +247,31 @@ export default function PostCard({ post }: { post: PostItem }) {
     }
   };
 
+  const handleReport = async () => {
+    if (!user) {
+      setErrorMessage("Please sign in to report posts.");
+      return;
+    }
+    const reason = window.prompt("Why are you reporting this post?")?.trim();
+    if (!reason) return;
+    try {
+      const res = await fetch("/api/reports", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ targetType: "POST", targetId: post.id, reason: reason.slice(0, 500) }),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok) {
+        setErrorMessage(null);
+        window.alert("Report sent. Moderators will review it.");
+      } else {
+        setErrorMessage(data?.error || "Could not send report.");
+      }
+    } catch {
+      setErrorMessage("Could not send report.");
+    }
+  };
+
   const timeAgo = formatRelativeTime(post.createdAt);
 
   let tag = "confession";
@@ -275,6 +300,13 @@ export default function PostCard({ post }: { post: PostItem }) {
             <span className="text-primary font-medium">{TAG_LABELS[tag] || "Note"}</span>
           </div>
         </div>
+        <button
+          type="button"
+          onClick={handleReport}
+          className="text-muted hover:text-coral text-xs transition-colors"
+        >
+          Report
+        </button>
       </div>
 
       {/* Body Prose */}

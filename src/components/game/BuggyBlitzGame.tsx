@@ -22,7 +22,7 @@ import {
   spawn3DParticle,
   step3DParticles,
 } from "@/components/game/BuggyBlitzScene";
-import heroArt from "@/assets/images/buggy_blitz_hero_1797608993264.jpg";
+import heroArt from "@/assets/images/buggy_blitz_hero_1797608993264.webp";
 import {
   Bot,
   Camera,

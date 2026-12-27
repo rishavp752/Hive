@@ -1,3 +1,4 @@
+import { limitWrites } from "@/lib/rateLimit";
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -175,6 +176,9 @@ export async function POST(req: Request) {
     if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+
+    const limited = await limitWrites("anon-start", user.id, 15, 3600000);
+    if (limited) return limited;
 
     const body = await safeParseJson<{
       targetUserId?: unknown;

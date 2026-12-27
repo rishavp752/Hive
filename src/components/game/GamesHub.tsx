@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Flame, Gamepad2, Play, Sparkles, Trophy, Users, Zap } from "lucide-react";
-import heroArt from "@/assets/images/buggy_blitz_hero_1797608993264.jpg";
+import heroArt from "@/assets/images/buggy_blitz_hero_1797608993264.webp";
 import { ZameenRecords, loadZameenRecords } from "@/components/game/ZameenJungPlayer";
 import {
   MahaDangalRecords,

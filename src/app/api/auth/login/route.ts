@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { verifyPassword, dummyPasswordVerify, createSession } from "@/lib/auth";
 import { safeParseJson, verifySameOrigin } from "@/lib/security";
+import { PUBLIC_PASSWORDS } from "@/lib/public-secrets";
 import {
   getClientIp,
   checkRateLimit,
@@ -101,7 +102,8 @@ export async function POST(req: Request) {
       );
     }
 
-    const isValid = await verifyPassword(password, user.passwordHash);
+    const isValid =
+      !PUBLIC_PASSWORDS.has(password) && (await verifyPassword(password, user.passwordHash));
     if (!isValid) {
       const [userRes, ipRes] = await Promise.all([
         recordFailedAttempt(userIpKey, USER_LOCK_OPTS),
@@ -147,7 +149,6 @@ export async function POST(req: Request) {
     // Clear failed attempts on successful login & set session cookie
     await Promise.all([
       clearRateLimit(userIpKey),
-      clearRateLimit(ipKey),
       createSession(user.id),
     ]);
 

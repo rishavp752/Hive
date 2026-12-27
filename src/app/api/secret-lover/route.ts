@@ -1,3 +1,4 @@
+import { limitWrites } from "@/lib/rateLimit";
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -18,6 +19,9 @@ export async function POST(req: Request) {
         { status: 401 }
       );
     }
+
+    const limited = await limitWrites("crush", currentUser.id, 15, 86400000);
+    if (limited) return limited;
 
     const body = await safeParseJson<{
       targetUserId?: unknown;

@@ -37,8 +37,8 @@ export async function GET(req: Request) {
         role: "STUDENT",
         profile: {
           isPublic: true,
-          ...(department && { department }),
-          ...(academicYear && { academicYear }),
+          ...(department && { department, showDepartment: true }),
+          ...(academicYear && { academicYear, showYear: true }),
         },
       },
       include: {
@@ -77,8 +77,8 @@ export async function GET(req: Request) {
           username: u.username,
           displayName: u.profile?.displayName || u.username,
           college: u.profile?.college || "Hive Member",
-          department: u.profile?.department,
-          academicYear: u.profile?.academicYear,
+          department: u.profile?.showDepartment === false ? null : u.profile?.department,
+          academicYear: u.profile?.showYear === false ? null : u.profile?.academicYear,
           avatarUrl: u.profile?.avatarUrl,
           greenCount: rating.greenVotes,
           redCount: rating.redVotes,

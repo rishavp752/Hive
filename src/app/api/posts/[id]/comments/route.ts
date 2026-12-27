@@ -1,3 +1,4 @@
+import { limitWrites } from "@/lib/rateLimit";
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -11,7 +12,7 @@ export async function GET(
 ) {
   try {
     const comments = await prisma.comment.findMany({
-      where: { postId: params.id, isHidden: false },
+      where: { postId: params.id, isHidden: false, post: { isHidden: false } },
       orderBy: { createdAt: "asc" },
       include: {
         author: {
@@ -22,6 +23,7 @@ export async function GET(
                 displayName: true,
                 avatarUrl: true,
                 department: true,
+                showDepartment: true,
               },
             },
           },
@@ -37,7 +39,7 @@ export async function GET(
         username: c.author.username,
         displayName: c.author.profile?.displayName || c.author.username,
         avatarUrl: c.author.profile?.avatarUrl,
-        department: c.author.profile?.department,
+        department: c.author.profile?.showDepartment === false ? null : c.author.profile?.department,
       },
     }));
 
@@ -64,6 +66,9 @@ export async function POST(
         { status: 401 }
       );
     }
+
+    const limited = await limitWrites("comment", currentUser.id, 60, 3600000);
+    if (limited) return limited;
 
     const body = await safeParseJson<{ content?: unknown }>(req);
     if (!body) {

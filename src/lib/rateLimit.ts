@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 
 /**
@@ -185,4 +186,17 @@ export async function pruneOldRateLimits(): Promise<void> {
       },
     });
   } catch {}
+}
+
+/** Per-user limit for write actions. Returns an error response when exceeded, otherwise null. */
+export async function limitWrites(action: string, userId: string, maxRequests: number, windowMs: number) {
+  const { allowed, retryAfterSec } = await checkFixedWindowLimit(`${action}:${userId}`, {
+    maxRequests,
+    windowMs,
+  });
+  if (allowed) return null;
+  return NextResponse.json(
+    { error: "You are doing this too often. Please try again later." },
+    { status: 429, headers: { "Retry-After": String(retryAfterSec) } }
+  );
 }

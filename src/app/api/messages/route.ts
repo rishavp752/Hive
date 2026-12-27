@@ -38,19 +38,23 @@ export async function GET() {
       orderBy: { updatedAt: "desc" },
     });
 
-    // Count unread messages per conversation
-    const formatted = await Promise.all(
-      conversations.map(async (c) => {
+    // Unread counts for all conversations in a single query
+    const unread = await prisma.message.groupBy({
+      by: ["conversationId"],
+      where: {
+        conversationId: { in: conversations.map((c) => c.id) },
+        senderId: { not: currentUser.id },
+        isRead: false,
+      },
+      _count: { _all: true },
+    });
+    const unreadMap = new Map(unread.map((u) => [u.conversationId, u._count._all]));
+
+    const formatted = conversations.map((c) => {
         const peer = c.userAId === currentUser.id ? c.userB : c.userA;
         const lastMsg = c.messages[0] || null;
 
-        const unreadCount = await prisma.message.count({
-          where: {
-            conversationId: c.id,
-            senderId: peer.id,
-            isRead: false,
-          },
-        });
+        const unreadCount = unreadMap.get(c.id) ?? 0;
 
         return {
           id: c.id,
@@ -73,8 +77,7 @@ export async function GET() {
           unreadCount,
           updatedAt: c.updatedAt,
         };
-      })
-    );
+    });
 
     return NextResponse.json({ conversations: formatted });
   } catch (error) {

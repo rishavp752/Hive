@@ -20,10 +20,10 @@ import {
   Shield,
 } from "lucide-react";
 import ProfileCard from "@/components/profile/ProfileCard";
-import heroCampusImg from "@/assets/images/hero_campus_courtyard_1797602097474.jpg";
-import libraryCollabImg from "@/assets/images/campus_library_collab_1797602098076.jpg";
-import eveningWalkwayImg from "@/assets/images/campus_evening_walkway_1797602097695.jpg";
-import buggyHeroImg from "@/assets/images/buggy_blitz_hero_1797608993264.jpg";
+import heroCampusImg from "@/assets/images/hero_campus_courtyard_1797602097474.webp";
+import libraryCollabImg from "@/assets/images/campus_library_collab_1797602098076.webp";
+import eveningWalkwayImg from "@/assets/images/campus_evening_walkway_1797602097695.webp";
+import buggyHeroImg from "@/assets/images/buggy_blitz_hero_1797608993264.webp";
 
 interface FeaturedStudent {
   id: string;

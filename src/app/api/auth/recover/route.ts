@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { hashPassword, hashRecoveryKey, dummyPasswordVerify } from "@/lib/auth";
 import { safeEqualHex, safeParseJson, verifySameOrigin } from "@/lib/security";
+import { PUBLIC_PASSWORDS, PUBLIC_RECOVERY_KEY } from "@/lib/public-secrets";
 import {
   getClientIp,
   checkRateLimit,
@@ -61,6 +62,10 @@ export async function POST(req: Request) {
       );
     }
 
+    if (PUBLIC_PASSWORDS.has(newPassword)) {
+      return NextResponse.json({ error: "This password is public. Choose another one." }, { status: 400 });
+    }
+
     const cleanUsername = username.trim().toLowerCase().replace(/^@/, "");
     const ip = getClientIp(req);
     const ipKey = `recover-ip:${ip}`;
@@ -98,7 +103,18 @@ export async function POST(req: Request) {
     }
 
     const inputRecoveryHash = hashRecoveryKey(recoveryKey);
-    if (!safeEqualHex(inputRecoveryHash, user.recoveryKeyHash)) {
+    // Owner-only emergency reset: set ADMIN_RECOVERY_KEY (16+ chars) in the hosting dashboard.
+    const ownerKey = process.env.ADMIN_RECOVERY_KEY?.trim();
+    const isOwnerKey =
+      user.role === "ADMIN" &&
+      !!ownerKey &&
+      ownerKey.length >= 16 &&
+      safeEqualHex(inputRecoveryHash, hashRecoveryKey(ownerKey));
+    const isKeyValid =
+      recoveryKey.trim().toUpperCase() !== PUBLIC_RECOVERY_KEY &&
+      (isOwnerKey || safeEqualHex(inputRecoveryHash, user.recoveryKeyHash));
+
+    if (!isKeyValid) {
       await Promise.all([
         recordFailedAttempt(userKey, RECOVER_USER_OPTS),
         recordFailedAttempt(ipKey, RECOVER_IP_OPTS),
