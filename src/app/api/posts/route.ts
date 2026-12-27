@@ -42,7 +42,7 @@ export async function GET(req: Request) {
     const tab = searchParams.get("tab") || "latest"; // "latest" | "trending" | "polls"
     const cacheKey = `posts:${tab}`;
 
-    const currentUserPromise = getCurrentUser();
+    const currentUserPromise = getCurrentUser().catch(() => null);
     let basePosts = getServerCached<CachedPost[]>(cacheKey);
 
     if (!basePosts) {

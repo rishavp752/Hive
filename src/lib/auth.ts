@@ -170,16 +170,22 @@ export const getCurrentUser = cache(async () => {
     if (!token) return null;
 
     const hashedToken = hashToken(token);
-    const session = await prisma.session.findUnique({
-      where: { sessionToken: hashedToken },
-      include: {
-        user: {
-          include: {
-            profile: true,
-            settings: true,
+    const findSession = () =>
+      prisma.session.findUnique({
+        where: { sessionToken: hashedToken },
+        include: {
+          user: {
+            include: {
+              profile: true,
+              settings: true,
+            },
           },
         },
-      },
+      });
+    // One retry: a brief database hiccup must not look like "logged out"
+    const session = await findSession().catch(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      return findSession();
     });
 
     if (!session) return null;
@@ -197,7 +203,8 @@ export const getCurrentUser = cache(async () => {
     return session.user;
   } catch (error) {
     console.error("Auth getCurrentUser error:", error);
-    return null;
+    // A database failure is not a logout: let the caller show an error and keep the session
+    throw error;
   }
 });
 

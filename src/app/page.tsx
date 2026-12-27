@@ -8,12 +8,13 @@ import LandingShowcase from "@/components/landing/LandingShowcase";
 export const dynamic = "force-dynamic";
 
 export default async function LandingPage() {
-  const currentUser = await getCurrentUser();
+  const currentUser = await getCurrentUser().catch(() => null);
   if (currentUser) {
     redirect("/home");
   }
 
-  const topUsers = await prisma.user.findMany({
+  // The landing page still opens if the database is briefly unavailable
+  const findTopUsers = () => prisma.user.findMany({
     where: {
       status: "ACTIVE",
       role: "STUDENT",
@@ -31,6 +32,10 @@ export default async function LandingPage() {
         },
       },
     },
+  });
+  const topUsers = await findTopUsers().catch((error): Awaited<ReturnType<typeof findTopUsers>> => {
+    console.error("Landing featured students error:", error);
+    return [];
   });
 
   const featuredStudents = topUsers.map((u) => {
