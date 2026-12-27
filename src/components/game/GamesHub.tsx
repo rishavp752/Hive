@@ -101,6 +101,8 @@ export default function GamesHub({
         <article className="group rounded-3xl overflow-hidden border border-border bg-surface-elevated flex flex-col transition-all duration-200 hover:border-primary/70 hover:-translate-y-0.5">
           <div className="relative h-52 sm:h-60 bg-slate-950 overflow-hidden">
             <img
+              loading="lazy"
+              decoding="async"
               src={heroArt.src}
               alt="Buggy Blitz 3D sunset highway racing"
               referrerPolicy="no-referrer"

@@ -5,33 +5,35 @@
 @layer base {
   /* DAY (Airy Frosted Pearl, Sky-Blush Mist & Deep Ocean Navy) */
   :root {
-    --bg: #F5F9FC;
-    --border: #D9E5F0;
-    --text: #0D2235;
-    --muted: #5A7186;
-    --primary: #0B3954;
-    --primary-hover: #0F4C70;
+    --bg: #FAF8FF;
+    --border: #E6E0F5;
+    --text: #171230;
+    --muted: #635C80;
+    --primary: #5B3DF5;
+    --primary-hover: #4A2EDB;
     --on-primary: #FFFFFF;
-    --soft: #EAF2F8;
+    --soft: #F1EDFD;
     --coral: #E11D48;
+    --honey: #D97706;
+    --grad-end: #9333EA;
     --coral-text: #BE123C;
     --green: #059669;
     --surface-elevated: #FFFFFF;
-    --focus-ring: rgba(30, 124, 194, 0.28);
+    --focus-ring: rgba(91, 61, 245, 0.28);
 
     /* Form & Input Tokens - DAY */
-    --input-bg: #F8FBFD;
-    --input-border: #D0DFEC;
-    --input-border-focus: #1E7CC2;
-    --input-text: #0D2235;
+    --input-bg: #FCFBFF;
+    --input-border: #DDD5F2;
+    --input-border-focus: #5B3DF5;
+    --input-text: #171230;
     --input-placeholder: #8197AA;
-    --input-focus-ring: rgba(30, 124, 194, 0.16);
+    --input-focus-ring: rgba(91, 61, 245, 0.16);
 
     /* RGB values for alpha utility functions */
-    --soft-rgb: 234 242 248;
-    --bg-rgb: 245 249 252;
+    --soft-rgb: 241 237 253;
+    --bg-rgb: 250 248 255;
     --surface-elevated-rgb: 255 255 255;
-    --primary-rgb: 11 57 84;
+    --primary-rgb: 91 61 245;
     --coral-rgb: 225 29 72;
     --green-rgb: 5 150 105;
 
@@ -42,9 +44,9 @@
     --campus-muted: var(--muted);
     --campus-primary: var(--primary);
     --campus-primary-deep: var(--primary-hover);
-    --campus-primary-bright: #1E7CC2;
-    --campus-lavender: #7FB8DF;
-    --campus-lavender-soft: #E5F2FA;
+    --campus-primary-bright: #7C5CFF;
+    --campus-lavender: #B7A8FF;
+    --campus-lavender-soft: #EFEBFF;
     --campus-coral: var(--coral);
     --campus-flag-green: var(--green);
     --campus-flag-green-bg: rgba(5, 150, 105, 0.10);
@@ -57,33 +59,35 @@
 
   /* NIGHT (Deep Obsidian Carbon & Warm Bone) */
   .dark {
-    --bg: #08090E;
-    --border: #222534;
-    --text: #F4F5FA;
-    --muted: #9BA0B8;
-    --primary: #6E85FF;
-    --primary-hover: #899CFF;
-    --on-primary: #08090E;
-    --soft: #141724;
+    --bg: #0B0A14;
+    --border: #2A2642;
+    --text: #F6F4FF;
+    --muted: #A7A1C5;
+    --primary: #9B87FF;
+    --primary-hover: #B2A2FF;
+    --on-primary: #0B0A14;
+    --soft: #181530;
     --coral: #FB7185;
+    --honey: #FFC24B;
+    --grad-end: #E58BF5;
     --coral-text: #FB7185;
     --green: #34D399;
-    --surface-elevated: #10121B;
-    --focus-ring: rgba(110, 133, 255, 0.45);
+    --surface-elevated: #131124;
+    --focus-ring: rgba(155, 135, 255, 0.45);
 
     /* Form & Input Tokens - NIGHT */
-    --input-bg: #121520;
-    --input-border: #282C3E;
-    --input-border-focus: #6E85FF;
+    --input-bg: #15132A;
+    --input-border: #302B4D;
+    --input-border-focus: #9B87FF;
     --input-text: #F4F5FA;
     --input-placeholder: #737992;
-    --input-focus-ring: rgba(110, 133, 255, 0.25);
+    --input-focus-ring: rgba(155, 135, 255, 0.25);
 
     /* RGB values for alpha utility functions */
-    --soft-rgb: 20 23 36;
-    --bg-rgb: 8 9 14;
-    --surface-elevated-rgb: 16 18 27;
-    --primary-rgb: 110 133 255;
+    --soft-rgb: 24 21 48;
+    --bg-rgb: 11 10 20;
+    --surface-elevated-rgb: 19 17 36;
+    --primary-rgb: 155 135 255;
     --coral-rgb: 251 113 133;
     --green-rgb: 52 211 153;
 
@@ -93,7 +97,7 @@
     --campus-text: var(--text);
     --campus-muted: var(--muted);
     --campus-primary: var(--primary);
-    --campus-primary-deep: #4F68F6;
+    --campus-primary-deep: #7A63F5;
     --campus-primary-bright: #98A9FF;
     --campus-lavender: #B4C1FF;
     --campus-lavender-soft: #1B2038;
@@ -320,7 +324,7 @@
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
 }
 .dark .glass-strong {
-  background: rgba(8, 9, 14, 0.86);
+  background: rgba(11, 10, 20, 0.86);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-color: var(--border);
@@ -345,7 +349,7 @@
     -webkit-backdrop-filter: blur(8px);
   }
   .dark .glass-strong {
-    background: rgba(8, 9, 14, 0.95);
+    background: rgba(11, 10, 20, 0.95);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
   }
@@ -387,4 +391,84 @@
   .animate-marquee {
     animation: none !important;
   }
+}
+
+/* ---------- Hive motion layer: CSS only, animates transform/opacity so it stays smooth ---------- */
+a.bg-primary,
+button.bg-primary {
+  background-image: linear-gradient(110deg, var(--primary) 0%, var(--grad-end) 50%, var(--primary) 100%);
+  background-size: 200% 100%;
+  transition: background-position 0.5s ease, transform 0.15s ease, box-shadow 0.25s ease;
+}
+
+.dark button.bg-primary:disabled {
+  color: var(--text);
+}
+
+button:not(:disabled):active,
+a.bg-primary:active {
+  transform: scale(0.96);
+}
+
+.text-gradient {
+  background-image: linear-gradient(100deg, var(--primary), var(--grad-end) 45%, var(--honey) 75%, var(--primary));
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hive-gradient 7s ease-in-out infinite alternate;
+}
+
+@keyframes hive-gradient {
+  to { background-position: 100% 0; }
+}
+
+/* Hover effects only where there is a real pointer (no sticky hover on phones) */
+@media (hover: hover) and (pointer: fine) {
+  a.bg-primary:hover,
+  button.bg-primary:hover {
+    background-position: 100% 0;
+    box-shadow: 0 10px 28px -10px rgba(var(--primary-rgb), 0.75);
+    transform: translateY(-1px);
+  }
+
+  .rounded-2xl.border.bg-surface-elevated,
+  .rounded-3xl.border.bg-surface-elevated {
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .rounded-2xl.border.bg-surface-elevated:hover,
+  .rounded-3xl.border.bg-surface-elevated:hover {
+    transform: translateY(-3px);
+    border-color: rgba(var(--primary-rgb), 0.55);
+    box-shadow: 0 18px 40px -22px rgba(var(--primary-rgb), 0.6);
+  }
+}
+
+/* No fill-mode: the transform is removed afterwards, so fixed modals keep working */
+.page-enter {
+  animation: hive-page-in 0.35s ease-out;
+}
+
+@keyframes hive-page-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+.hive-hex {
+  position: absolute;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: linear-gradient(150deg, var(--honey), var(--grad-end));
+  opacity: 0.1;
+  animation: hive-float 14s ease-in-out infinite alternate;
+}
+
+@keyframes hive-float {
+  to { transform: translateY(-34px) rotate(24deg); }
+}
+
+@media (max-width: 767px) {
+  .hive-hex:nth-of-type(n + 3) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hive-hex, .text-gradient, .page-enter { animation: none !important; }
 }

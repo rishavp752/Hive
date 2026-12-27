@@ -169,7 +169,7 @@ export default function LandingShowcase({
 
             <h1 className="font-display font-bold text-[clamp(2.4rem,5.2vw,4.5rem)] leading-[1.04] tracking-[-0.04em] text-text text-balance">
               <span className="block">Where campus reputation</span>
-              <span className="block text-primary">meets honest conversation.</span>
+              <span className="block text-gradient pb-1">meets honest conversation.</span>
             </h1>
           </div>
 
@@ -346,6 +346,8 @@ export default function LandingShowcase({
             >
               <div className="aspect-[16/9] w-full overflow-hidden bg-soft relative">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={libraryCollabImg.src}
                   alt="Engineering students collaborating in sunlit campus library"
                   referrerPolicy="no-referrer"
@@ -544,6 +546,8 @@ export default function LandingShowcase({
             >
               <div className="aspect-[16/9] w-full overflow-hidden bg-soft relative">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={eveningWalkwayImg.src}
                   alt="Contemporary university campus plaza at twilight"
                   referrerPolicy="no-referrer"
@@ -655,6 +659,8 @@ export default function LandingShowcase({
 
           <div className="lg:col-span-6 relative min-h-[240px] bg-soft">
             <img
+              loading="lazy"
+              decoding="async"
               src={buggyHeroImg.src}
               alt="Buggy Blitz arcade beach racing showdown"
               referrerPolicy="no-referrer"
