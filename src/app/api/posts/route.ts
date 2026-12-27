@@ -194,10 +194,21 @@ export async function GET(req: Request) {
       }
     }
 
+    // Only tells the viewer which posts are their own; authors stay anonymous to everyone else
+    const ownPosts =
+      currentUser && basePosts.length > 0
+        ? await prisma.post.findMany({
+            where: { id: { in: basePosts.map((p) => p.id) }, authorId: currentUser.id },
+            select: { id: true },
+          })
+        : [];
+    const ownIds = new Set(ownPosts.map((p) => p.id));
+
     const nowMs = Date.now();
     const formatted = basePosts.map((post) => ({
       ...post,
       userReactions: userReactionsMap[post.id] || [],
+      isMine: ownIds.has(post.id),
       poll: post.poll
         ? {
             ...post.poll,

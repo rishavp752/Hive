@@ -44,6 +44,7 @@ export interface PostItem {
   reactionCounts: Record<string, number>;
   userReactions: string[];
   poll: PollData | null;
+  isMine?: boolean;
 }
 
 const REACTION_CONFIG: { type: string; label: string }[] = [
@@ -272,6 +273,22 @@ export default function PostCard({ post }: { post: PostItem }) {
     }
   };
 
+  const [isDeleted, setIsDeleted] = useState(false);
+  const handleDelete = async () => {
+    if (!window.confirm("Delete this post permanently?")) return;
+    try {
+      const res = await fetch(`/api/posts/${post.id}`, { method: "DELETE" });
+      if (res.ok) {
+        invalidateCache("posts:");
+        setIsDeleted(true);
+      } else {
+        setErrorMessage("Could not delete post.");
+      }
+    } catch {
+      setErrorMessage("Could not delete post.");
+    }
+  };
+
   const timeAgo = formatRelativeTime(post.createdAt);
 
   let tag = "confession";
@@ -281,6 +298,8 @@ export default function PostCard({ post }: { post: PostItem }) {
     tag = tagMatch[1].toLowerCase();
     displayContent = post.content.slice(tagMatch[0].length);
   }
+
+  if (isDeleted) return null;
 
   return (
     <article className="hairline-b pb-7 mb-7 last:border-b-0">
@@ -302,10 +321,10 @@ export default function PostCard({ post }: { post: PostItem }) {
         </div>
         <button
           type="button"
-          onClick={handleReport}
+          onClick={post.isMine ? handleDelete : handleReport}
           className="text-muted hover:text-coral text-xs transition-colors"
         >
-          Report
+          {post.isMine ? "Delete" : "Report"}
         </button>
       </div>
 

@@ -221,6 +221,7 @@ export default async function AuthenticatedHomePage() {
 
     return {
       id: post.id,
+      isMine: post.authorId === currentUser.id,
       content: post.content,
       createdAt: post.createdAt.toISOString(),
       isAnonymous: true,

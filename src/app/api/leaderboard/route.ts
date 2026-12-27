@@ -43,10 +43,6 @@ export async function GET(req: Request) {
       },
       include: {
         profile: true,
-        votesReceived: {
-          where: voteDateFilter,
-          select: { type: true },
-        },
         _count: {
           select: {
             secretLoversReceived: true,
@@ -54,6 +50,15 @@ export async function GET(req: Request) {
         },
       },
     });
+
+    const voteGroups = await prisma.vote.groupBy({
+      by: ["targetUserId", "type"],
+      where: voteDateFilter,
+      _count: { _all: true },
+    });
+    const voteCounts = new Map<string, number>(
+      voteGroups.map((g) => [`${g.targetUserId}:${g.type}`, g._count._all])
+    );
 
     const MIN_VOTES_REQUIRED = 2; // Threshold for leaderboard recognition
 
@@ -63,12 +68,8 @@ export async function GET(req: Request) {
         return (u.profile?.college || "").toLowerCase().includes(college);
       })
       .map((u) => {
-        let greenCount = 0;
-        let redCount = 0;
-        for (const v of u.votesReceived) {
-          if (v.type === "GREEN") greenCount++;
-          else if (v.type === "RED") redCount++;
-        }
+        const greenCount = voteCounts.get(`${u.id}:GREEN`) ?? 0;
+        const redCount = voteCounts.get(`${u.id}:RED`) ?? 0;
 
         const rating = calculateRating(greenCount, redCount);
 
@@ -103,7 +104,8 @@ export async function GET(req: Request) {
       .map((student, index) => ({
         ...student,
         rank: index + 1,
-      }));
+      }))
+      .slice(0, 100);
 
     const payload = {
       leaderboard: rankedStudents,

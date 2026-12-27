@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Save, AlertCircle, CheckCircle2 } from "lucide-react";
 import AvatarUpload from "@/components/profile/AvatarUpload";
 import { invalidateCache } from "@/lib/fast-cache";
+import AccountSecurity from "@/components/profile/AccountSecurity";
 
 export default function SettingsPage() {
   const { user, isLoading: isAuthLoading, refreshUser } = useAuth();
@@ -465,6 +466,8 @@ export default function SettingsPage() {
           </button>
         </div>
       </form>
+
+      <AccountSecurity />
     </div>
   );
 }

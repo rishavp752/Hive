@@ -30,6 +30,8 @@ A fast, student-focused social network built for college communities across camp
   - Behind-the-car 3D chase camera, 5 grand circuits including **Skyline Sunset Highway**, nitro boosts, drifting, power-ups, AI bots, mobile landscape HUD, and live multiplayer rooms (WebSocket + automatic HTTP sync fallback).
 - **Recovery Key Authentication**:
   - Salted `crypto.scrypt` password hashing, SHA-256 session tokens, HTTP-only cookies, and one-time master Recovery Keys.
+- **Account Controls**: change password, new recovery key, delete account, delete your own posts, report posts.
+- **Arcade**: Maha Dangal (2 players) and Zameen Jung (up to 6) over `/ws/arcade`.
 - **Admin & Moderation Portal (`/admin`)**:
   - Role-based access control, invite code management, report moderation queue, and audit logging.
 
@@ -74,6 +76,12 @@ Open **http://localhost:3000** in your browser.
 - `node scripts/test-runner.mjs` — Run automated API integration tests
 
 ---
+
+## Environment & Deployment
+
+- `DATABASE_URL`: database connection string (required).
+- `ADMIN_RECOVERY_KEY`: optional emergency admin reset on `/recover`; 16+ random characters, delete after use.
+- WebSocket multiplayer needs a long-running server (`npm run start`). Vercel does not run `server.ts`; use a host such as Render or Railway for it.
 
 ## Disclaimer
 
