@@ -23,6 +23,7 @@ export async function POST(req: Request) {
       targetUserId?: unknown;
       targetUsername?: unknown;
       type?: unknown;
+      mode?: unknown;
     }>(req);
     if (!body) {
       return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
@@ -90,7 +91,10 @@ export async function POST(req: Request) {
     let userVote: "GREEN" | "RED" | null = null;
 
     if (existingVote) {
-      if (existingVote.type === type) {
+      if (existingVote.type === type && body.mode === "set") {
+        // Swipe deck: swiping the same way again must never remove the vote
+        userVote = type;
+      } else if (existingVote.type === type) {
         // Toggle OFF (unvote)
         await prisma.vote.deleteMany({
           where: { id: existingVote.id },

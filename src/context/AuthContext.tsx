@@ -113,7 +113,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const res = await fetch("/api/auth/me", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
-        setUser(data.user ?? null);
+        // Keep the same object when nothing changed, so pages depending on `user`
+        // do not reload (and reset their forms) on every 20s poll.
+        const nextUser = data.user ?? null;
+        setUser((prev) => (JSON.stringify(prev) === JSON.stringify(nextUser) ? prev : nextUser));
         if (data.counts) {
           const next = {
             unreadNotifications: Number(data.counts.unreadNotifications || 0),

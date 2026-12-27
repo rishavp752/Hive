@@ -121,9 +121,6 @@ export default function RecoverPage() {
               placeholder="LOOP-XXXX-XXXX-XXXX-XXXX"
               className="w-full bg-input-bg border border-input-border text-input-text placeholder:text-input-placeholder rounded-[14px] px-4 py-3 text-sm focus:outline-none focus:border-input-border-focus focus:ring-2 focus:ring-primary/25 transition uppercase tracking-wider font-medium"
             />
-            <p className="text-[11px] text-muted/70 mt-1">
-              Demo accounts recovery key: <span className="text-primary font-medium">LOOP-DEMO-TEST-KEY1-2026</span>
-            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

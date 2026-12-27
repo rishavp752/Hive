@@ -48,8 +48,9 @@ A fast, student-focused social network built for college communities across camp
 
 ```bash
 npm install
+# .env me DATABASE_URL set karein
 npx prisma db push
-npm run db:seed
+ALLOW_DB_WIPE=yes npm run db:seed   # WARNING: saara data delete karta hai
 npm run dev
 ```
 
@@ -69,7 +70,7 @@ Open **http://localhost:3000** in your browser.
 - `npm run build` — Prepare Prisma and build Next.js production bundle
 - `npm run start` — Start production server
 - `npm run db:push` — Sync Prisma schema to database
-- `npm run db:seed` — Seed demo student & admin accounts
+- `npm run db:seed` — **Deletes all data**, then creates demo accounts (needs `ALLOW_DB_WIPE=yes`; passwords are printed once, or set `SEED_ADMIN_PASSWORD` / `SEED_DEMO_PASSWORD`)
 - `node scripts/test-runner.mjs` — Run automated API integration tests
 
 ---

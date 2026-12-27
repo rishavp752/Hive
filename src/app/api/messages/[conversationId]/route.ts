@@ -56,9 +56,10 @@ export async function GET(
 
     const messages = await prisma.message.findMany({
       where: { conversationId: conversation.id },
-      orderBy: { createdAt: "asc" },
+      orderBy: { createdAt: "desc" },
       take: 100,
     });
+    messages.reverse(); // newest 100, shown oldest -> newest
 
     return NextResponse.json({
       conversationId: conversation.id,

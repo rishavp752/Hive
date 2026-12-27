@@ -6,7 +6,18 @@ if (!process.env.DATABASE_URL) {
   process.exit(1);
 }
 
+// This script DELETES every table. It refuses to run unless you explicitly allow it.
+if (process.env.ALLOW_DB_WIPE !== "yes") {
+  console.error("Seed deletes ALL data. To run it anyway, set ALLOW_DB_WIPE=yes (never on the live database).");
+  process.exit(1);
+}
+
 const prisma = new PrismaClient();
+
+const randomSecret = () => crypto.randomBytes(12).toString("base64url");
+const randomRecoveryHash = () => hashRecoveryKey(`LOOP-${randomSecret()}`);
+const adminPassword = process.env.SEED_ADMIN_PASSWORD || randomSecret();
+const demoPassword = process.env.SEED_DEMO_PASSWORD || randomSecret();
 
 function hashPassword(password) {
   return new Promise((resolve, reject) => {
@@ -57,15 +68,13 @@ async function main() {
 
   console.log("Cleared all previous account & seed records.");
 
-  const defaultRecoveryHash = hashRecoveryKey("LOOP-DEMO-TEST-KEY1-2026");
-
   // 2. Create New Administrator Account
-  const adminPasswordHash = await hashPassword("Admin@Loop2026");
+  const adminPasswordHash = await hashPassword(adminPassword);
   const adminUser = await prisma.user.create({
     data: {
       username: "campus_admin",
       passwordHash: adminPasswordHash,
-      recoveryKeyHash: defaultRecoveryHash,
+      recoveryKeyHash: randomRecoveryHash(),
       role: "ADMIN",
       status: "ACTIVE",
       collegeMembershipStatus: "VERIFIED_STUDENT",
@@ -92,7 +101,7 @@ async function main() {
     },
   });
 
-  console.log("Created Admin: @campus_admin / Admin@Loop2026");
+  console.log(`Created Admin: @campus_admin / ${adminPassword}`);
 
   // 3. Create Sample Invitation Codes (multi-campus prefix LOOP)
   const seedCodes = [
@@ -115,7 +124,6 @@ async function main() {
   const studentsData = [
     {
       username: "aarav_iit",
-      password: "Aarav@2026",
       displayName: "Aarav Sharma",
       college: "IIT Kharagpur",
       bio: "CSE 3rd Year. Distributed systems builder, late-night espresso fan, and open-source maintainer.",
@@ -127,7 +135,6 @@ async function main() {
     },
     {
       username: "diya_ju",
-      password: "Diya@2026",
       displayName: "Diya Chatterjee",
       college: "Jadavpur University",
       bio: "ECE 3rd Year. Embedded hardware tinkerer by day, acoustic guitarist and indie music nerd by night.",
@@ -139,7 +146,6 @@ async function main() {
     },
     {
       username: "kabir_nit",
-      password: "Kabir@2026",
       displayName: "Kabir Verma",
       college: "NIT Durgapur",
       bio: "IT 4th Year. System design mentor, competitive programmer, always happy to review resumes for juniors.",
@@ -151,7 +157,6 @@ async function main() {
     },
     {
       username: "meera_vit",
-      password: "Meera@2026",
       displayName: "Meera Nair",
       college: "VIT Vellore",
       bio: "Design 2nd Year. Obsessed with editorial typography, clean interfaces, and campus film club screenings.",
@@ -163,7 +168,6 @@ async function main() {
     },
     {
       username: "vivaan_dtu",
-      password: "Vivaan@2026",
       displayName: "Vivaan Gupta",
       college: "Delhi Technological University",
       bio: "AI & ML 3rd Year. Training small language models, organizing inter-college AI jams, and chai runs.",
@@ -175,7 +179,6 @@ async function main() {
     },
     {
       username: "zoya_bits",
-      password: "Zoya@2026",
       displayName: "Zoya Khan",
       college: "BITS Pilani",
       bio: "Data Science 2nd Year. Quantitative puzzles, midnight campus walks, and podcast enthusiast.",
@@ -187,7 +190,6 @@ async function main() {
     },
     {
       username: "rohan_aec",
-      password: "Rohan@2026",
       displayName: "Rohan Sen",
       college: "Asansol Engineering College",
       bio: "Mechanical 3rd Year. Formula Student chassis builder, CAD geek, and weekend football regular.",
@@ -199,7 +201,6 @@ async function main() {
     },
     {
       username: "naina_mit",
-      password: "Naina@2026",
       displayName: "Naina Joshi",
       college: "Manipal Institute of Technology",
       bio: "Electrical 4th Year. Renewable microgrids, robotics captain, and coastal sunset photographer.",
@@ -211,7 +212,6 @@ async function main() {
     },
     {
       username: "aryan_srm",
-      password: "Aryan@2026",
       displayName: "Aryan Kapoor",
       college: "SRM Institute of Science & Technology",
       bio: "CSE 1st Year. Exploring web dev, campus hackathons, and looking for team-mates for spring projects.",
@@ -223,7 +223,6 @@ async function main() {
     },
     {
       username: "tara_xav",
-      password: "Tara@2026",
       displayName: "Tara Roy",
       college: "St. Xavier's College",
       bio: "Business & Management 2nd Year. Product strategy, debate society, and campus fest sponsorship lead.",
@@ -238,12 +237,12 @@ async function main() {
   const createdUsers = [];
 
   for (const s of studentsData) {
-    const passwordHash = await hashPassword(s.password);
+    const passwordHash = await hashPassword(demoPassword);
     const user = await prisma.user.create({
       data: {
         username: s.username,
         passwordHash,
-        recoveryKeyHash: defaultRecoveryHash,
+        recoveryKeyHash: randomRecoveryHash(),
         role: "STUDENT",
         status: "ACTIVE",
         collegeMembershipStatus: "VERIFIED_STUDENT",
@@ -274,7 +273,7 @@ async function main() {
       },
     });
     createdUsers.push(user);
-    console.log(`Created student: @${s.username} / ${s.password} (${s.college})`);
+    console.log(`Created student: @${s.username} (${s.college})`);
   }
 
   // 5. Seed Green & Red Flag votes across the 10 students
@@ -475,6 +474,7 @@ async function main() {
     },
   });
 
+  console.log(`Demo students password: ${demoPassword}`);
   console.log("Hive fresh multi-college database seed complete! (1 Admin + 10 Students)");
 }
 

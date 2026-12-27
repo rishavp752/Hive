@@ -25,6 +25,10 @@ import {
 } from "./src/lib/race-room-store";
 import { createArcadeWebSocketServer } from "./src/lib/arcade-ws-relay";
 
+// "npm start" must run in production mode on every OS, even if NODE_ENV is not set.
+if (process.env.npm_lifecycle_event === "start") {
+  (process.env as Record<string, string>).NODE_ENV = "production";
+}
 const dev = process.env.NODE_ENV !== "production";
 const hostname = "0.0.0.0";
 const port = parseInt(process.env.PORT || "3000", 10);

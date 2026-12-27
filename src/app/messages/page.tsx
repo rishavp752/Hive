@@ -169,6 +169,9 @@ function MessagesContent() {
   const anonMessagesEndRef = useRef<HTMLDivElement>(null);
   const lastConvoScrollRef = useRef<{ id: string | null; count: number }>({ id: null, count: 0 });
   const lastAnonScrollRef = useRef<{ id: string | null; count: number }>({ id: null, count: 0 });
+  const openConvoIdRef = useRef<string | null>(null);
+  const openAnonIdRef = useRef<string | null>(null);
+  const lastConvoMsgIdRef = useRef<string | null>(null);
 
   const fetchListData = async () => {
     if (!user) {
@@ -264,6 +267,13 @@ function MessagesContent() {
   useEffect(() => {
     setConfirmBlockTarget(null);
     setErrorMsg(null);
+    // Clear the previous chat at once so a message can't go to the wrong person
+    if (openConvoIdRef.current !== activeConversationId) {
+      openConvoIdRef.current = activeConversationId;
+      lastConvoMsgIdRef.current = null;
+      setActiveConversation(null);
+      setNewMessage("");
+    }
     if (!activeConversationId || !user) {
       setActiveConversation(null);
       lastConvoScrollRef.current = { id: null, count: 0 };
@@ -281,7 +291,9 @@ function MessagesContent() {
           setActiveConversation(data);
           const count = Array.isArray(data.messages) ? data.messages.length : 0;
           const prev = lastConvoScrollRef.current;
-          if (prev.id !== activeConversationId || count > prev.count) {
+          const lastId: string | null = data.messages?.[data.messages.length - 1]?.id ?? null;
+          if (prev.id !== activeConversationId || lastId !== lastConvoMsgIdRef.current) {
+            lastConvoMsgIdRef.current = lastId;
             lastConvoScrollRef.current = { id: activeConversationId, count };
             setTimeout(() => {
               messagesEndRef.current?.scrollIntoView({ behavior: prev.id === activeConversationId ? "smooth" : "auto" });
@@ -309,6 +321,11 @@ function MessagesContent() {
   useEffect(() => {
     setConfirmBlockTarget(null);
     setErrorMsg(null);
+    if (openAnonIdRef.current !== activeAnonId) {
+      openAnonIdRef.current = activeAnonId;
+      setActiveAnonDetail(null);
+      setNewAnonMessage("");
+    }
     if (!activeAnonId || !user) {
       setActiveAnonDetail(null);
       lastAnonScrollRef.current = { id: null, count: 0 };
@@ -434,7 +451,7 @@ function MessagesContent() {
         setActiveConversation((prev) =>
           prev ? { ...prev, messages: prev.messages.filter((m) => m.id !== tempId) } : prev
         );
-        setNewMessage((curr) => curr || content);
+        if (openConvoIdRef.current === targetConvoId) setNewMessage((curr) => curr || content);
         setErrorMsg(sendData.error || "Could not send message.");
       }
     } catch (e) {
@@ -442,7 +459,7 @@ function MessagesContent() {
       setActiveConversation((prev) =>
         prev ? { ...prev, messages: prev.messages.filter((m) => m.id !== tempId) } : prev
       );
-      setNewMessage((curr) => curr || content);
+      if (openConvoIdRef.current === targetConvoId) setNewMessage((curr) => curr || content);
       setErrorMsg("Network error. Please check your connection.");
     } finally {
       setIsSending(false);
@@ -511,7 +528,7 @@ function MessagesContent() {
               }
             : prev
         );
-        setNewAnonMessage((curr) => curr || content);
+        if (openAnonIdRef.current === targetAnonId) setNewAnonMessage((curr) => curr || content);
         setErrorMsg(sendData.error || "Could not send anonymous message.");
       }
     } catch (e) {
@@ -528,7 +545,7 @@ function MessagesContent() {
             }
           : prev
       );
-      setNewAnonMessage((curr) => curr || content);
+      if (openAnonIdRef.current === targetAnonId) setNewAnonMessage((curr) => curr || content);
       setErrorMsg("Network error. Please check your connection.");
     } finally {
       setIsSendingAnon(false);

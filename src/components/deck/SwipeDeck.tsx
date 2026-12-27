@@ -69,6 +69,7 @@ export default function SwipeDeck({ initialCards, onVoteSuccess }: SwipeDeckProp
         body: JSON.stringify({
           targetUserId: cardToVote.id,
           type: action,
+          mode: "set",
         }),
       })
         .then(async (res) => {

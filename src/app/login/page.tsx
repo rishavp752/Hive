@@ -49,12 +49,6 @@ export default function LoginPage() {
     }
   };
 
-  const handleQuickDemoFill = (u: string, p: string) => {
-    setUsername(u);
-    setPassword(p);
-    setErrorMsg(null);
-  };
-
   return (
     <div className="max-w-[440px] mx-auto px-6 py-16 md:py-24 flex flex-col gap-8">
       <div>
@@ -136,28 +130,6 @@ export default function LoginPage() {
           <ArrowRight className="w-4 h-4" />
         </button>
       </form>
-
-      <div className="pt-6 border-t border-border flex flex-col gap-3">
-        <span className="text-xs font-medium text-muted">
-          Quick Demo Accounts
-        </span>
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => handleQuickDemoFill("aarav_iit", "Aarav@2026")}
-            className="text-xs px-3 py-1.5 rounded-lg bg-surface-elevated border border-border hover:border-primary text-text transition"
-          >
-            Student (@aarav_iit)
-          </button>
-          <button
-            type="button"
-            onClick={() => handleQuickDemoFill("campus_admin", "Admin@Loop2026")}
-            className="text-xs px-3 py-1.5 rounded-lg bg-surface-elevated border border-border hover:border-primary text-text transition"
-          >
-            Admin (@campus_admin)
-          </button>
-        </div>
-      </div>
 
       <div className="pt-2 text-center text-xs text-muted">
         Don&apos;t have an account?{" "}

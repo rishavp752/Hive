@@ -31,6 +31,7 @@ export default async function AuthenticatedHomePage() {
           role: "STUDENT",
           id: { not: currentUser.id },
           profile: { isPublic: true },
+          votesReceived: { none: { voterId: currentUser.id } },
         },
         take: 4,
         include: {
