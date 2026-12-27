@@ -81,7 +81,7 @@ Open **http://localhost:3000** in your browser.
 
 - `DATABASE_URL`: database connection string (required).
 - `ADMIN_RECOVERY_KEY`: optional emergency admin reset on `/recover`; 16+ random characters, delete after use.
-- WebSocket multiplayer needs a long-running server (`npm run start`). Vercel does not run `server.ts`; use a host such as Render or Railway for it.
+- WebSocket multiplayer needs a long-running server (`npm run start`). Vercel does not run `server.ts`; use a host such as Render (`render.yaml` is included: New > Blueprint, then set `DATABASE_URL`).
 
 ## Disclaimer
 

@@ -97,8 +97,12 @@ export default function Navbar() {
   useEffect(() => {
     const warm = () => {
       if (typeof document !== "undefined" && document.hidden) return;
+      // Don't download extra pages in the background on data saver, 2G, or the games page
+      const net = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+      if (net?.saveData || net?.effectiveType?.includes("2g")) return;
+      if (window.location.pathname.startsWith("/race")) return;
       if (ENABLE_PREFETCH) {
-        ["/home", "/explore", "/leaderboard", "/anonymous", "/messages", "/groups", "/notifications"].forEach(
+        ["/home", "/explore", "/messages"].forEach(
           (route) => {
             try {
               router.prefetch(route);

@@ -1,0 +1,15 @@
+# Render.com setup: runs server.ts, so multiplayer game rooms (WebSockets) work.
+services:
+  - type: web
+    name: hive
+    runtime: node
+    plan: free
+    region: singapore # closest to India
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false # paste the same value Vercel uses
+      - key: NODE_VERSION
+        value: "22"
